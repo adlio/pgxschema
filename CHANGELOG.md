@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-07
+
+### Security
+
+- Upgraded `github.com/jackc/pgx/v5` from v5.10.0 to v5.12.0, resolving GHSA-j38q-h3ph-jjpq (SQL injection in simple-protocol batches) and GHSA-95fj-3fxw-g62g (`require_auth` bypass)
+
+### Changed
+
+- Test-only: moved the mock driver to `github.com/pashagolub/pgxmock/v6` v6.0.0-beta2, because pgxmock v5.2.0 still pins pgx 5.11 and cannot compile against pgx 5.12
+- Updated indirect dependencies (`puddle/v2`, `golang.org/x/sync`, `golang.org/x/text`, `go.yaml.in/yaml/v3`)
+
 ## [1.3.0] - 2026-10-22
 
 ### Changed
@@ -99,7 +110,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - File-based and directory-based migration loading
 - Configurable table names and schemas
 
-[Unreleased]: https://github.com/adlio/pgxschema/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/adlio/pgxschema/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/adlio/pgxschema/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/adlio/pgxschema/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/adlio/pgxschema/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/adlio/pgxschema/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/adlio/pgxschema/compare/v1.0.1...v1.0.2
